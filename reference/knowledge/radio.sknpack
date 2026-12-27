@@ -1,0 +1,21 @@
+{
+  "skyrimnet_knowledge_pack": {
+    "format_version": 3,
+    "name": "Night City radio",
+    "description": "Stations and who plays what",
+    "version": "1.0.0",
+    "entries": [
+      {
+        "key": "rust_harbor",
+        "content": "Rust Harbor FM, 101.3, is a pirate station run from a boat off Northside.",
+        "display_name": "Rust Harbor FM",
+        "tags": ["Rust Harbor"],
+        "importance": 0.6,
+        "nightcitynet": {
+          "who":  { "npcs": ["judy"], "factions": ["mox"] },
+          "when": { "all": [ { "fact": "q105_done" } ] }
+        }
+      }
+    ]
+  }
+}

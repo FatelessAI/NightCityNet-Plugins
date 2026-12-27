@@ -9,9 +9,9 @@ Where a file goes, how it is named, how big it may be and whether NightCityNet c
 by a script before any of this applies. This guide is about whether the plugin is good, not whether it
 is well-formed.
 
-The reviewer has no list of NightCityNet's events and their fields, its characters, groups, quests and
-idle actions. A name it does not know is a question in the feedback, never a reason to close a
-submission.
+The reviewer has no full list of NightCityNet's events and their fields, its characters, groups, quests
+and idle actions. `reference/` shows only some of them. A name it does not know is a question in the
+feedback, never a reason to close a submission.
 
 ## Manifest
 
@@ -142,9 +142,9 @@ response:
   anything.
 - `content` can also use `{{ originator }}` and `{{ target }}` (the names of who did it and who it was
   done to), `{{ event_type }}`, `{{ event_location }}` and `{{ outcome }}`.
-- An event of NightCityNet's own is named as in its panel. An event your own mod sends may have any
-  name; put your mod's name in it. It must carry a `msg`: the line that everybody who saw it
-  remembers. NightCityNet refuses one without it.
+- An event of NightCityNet's own is named as in its panel. Examples are in `reference/triggers/`. An
+  event your own mod sends may have any name; put your mod's name in it. It must carry a `msg`: the
+  line that everybody who saw it remembers. NightCityNet refuses one without it.
 - `audience` or `nightcitynet.who` names who may react. Choose the one the text speaks to: a line
   for the person who was hit is not for `nearby_npcs`.
 - A list under `eventCriteria` fires the trigger when any of its rules fits. For one and the same
@@ -182,8 +182,8 @@ What characters do when nobody asks anything of them. A plugin has one such file
 
 - **Must:** the description says what changes for the player, and names every activity the plugin takes
   out. A row with `"weight": 0` takes the activity out for everybody.
-- Use actions NightCityNet has. A row for one it does not have does nothing, and a plugin cannot add an
-  animation yet.
+- Use actions NightCityNet has. The ones it picks from today are in `reference/idle/activities.json`. A
+  row for one it does not have does nothing, and a plugin cannot add an animation yet.
 - A row for an activity NightCityNet already has replaces NightCityNet's row as a whole. Write down
   everything the row needs, not only what you change.
 - `weight` is a comparison with the other activities. A very high one makes everybody do the same.

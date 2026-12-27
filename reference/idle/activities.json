@@ -1,0 +1,31 @@
+{
+  "activities": [
+    { "action": "seated",       "where": ["home", "out"], "weight": 2, "min_s": 45,  "max_s": 120, "posture": "seat" },
+    { "action": "seated_phone", "where": ["home", "out"], "weight": 3, "min_s": 60,  "max_s": 180, "cooldown_s": 300, "posture": "seat" },
+    { "action": "seated_read",  "where": ["home"],        "weight": 2, "min_s": 120, "max_s": 300, "cooldown_s": 900, "posture": "seat" },
+    { "action": "seated_eat",   "where": ["home"],        "when": {"any": [{"day_part": "morning"}, {"time_between": [12, 14]}, {"day_part": "evening"}]}, "weight": 1, "min_s": 90,  "max_s": 240, "cooldown_s": 1800, "posture": "seat" },
+    { "action": "seated_smoke", "where": ["home", "out"], "weight": 1, "min_s": 60,  "max_s": 150, "cooldown_s": 900, "posture": "seat" },
+    { "action": "seated_think", "where": ["home", "out"], "weight": 1, "min_s": 45,  "max_s": 120, "cooldown_s": 600, "posture": "seat" },
+    { "action": "seated_lens",  "where": ["home", "out"], "weight": 1, "min_s": 60,  "max_s": 180, "cooldown_s": 600, "posture": "seat" },
+    { "action": "sit_barstool", "where": ["home", "out"], "weight": 1, "min_s": 60,  "max_s": 180, "cooldown_s": 600 },
+    { "action": "drink_seated", "where": ["home", "out"], "when": {"any": [{"place": "bar"}, {"present_count": {"within_m": 15, "op": "gte", "value": 4}}]}, "weight": 1, "min_s": 60,  "max_s": 150, "cooldown_s": 900 },
+    { "action": "drink_barstool", "where": ["home", "out"], "when": {"place": "bar"}, "weight": 2, "min_s": 90, "max_s": 240, "cooldown_s": 600 },
+    { "action": "eat_barstool", "where": ["home", "out"], "when": {"any": [{"day_part": "morning"}, {"time_between": [12, 14]}, {"day_part": "evening"}]}, "weight": 1, "min_s": 90,  "max_s": 240, "cooldown_s": 1800 },
+    { "action": "lean_wall",    "where": ["home", "out"], "weight": 2, "min_s": 45,  "max_s": 120, "cooldown_s": 300 },
+    { "action": "lean_rail",    "where": ["home"],        "weight": 2, "min_s": 45,  "max_s": 120, "cooldown_s": 300 },
+    { "action": "lean_car",     "where": ["out"],         "weight": 1, "min_s": 45,  "max_s": 120, "cooldown_s": 600 },
+    { "action": "lean_car_front", "where": ["out"],       "weight": 1, "min_s": 45,  "max_s": 120, "cooldown_s": 600, "rigs": ["woman_base", "man_base"] },
+    { "action": "lean_bike",    "where": ["out"],         "weight": 1, "min_s": 45,  "max_s": 120, "cooldown_s": 600, "rigs": ["woman_base", "man_base"] },
+    { "action": "sit_beanbag",  "where": ["home"],        "weight": 1, "min_s": 60,  "max_s": 180, "cooldown_s": 900 },
+    { "action": "play_arcade", "where": ["home"],        "weight": 1, "min_s": 60,  "max_s": 180, "cooldown_s": 1200 },
+    { "action": "make_coffee",  "where": ["home"],        "when": {"any": [{"day_part": "morning"}, {"time_between": [12, 16]}]}, "weight": 1, "min_s": 30, "max_s": 60, "cooldown_s": 3600 },
+    { "action": "phone_check",  "where": ["home", "out"], "weight": 2, "min_s": 30,  "max_s": 90,  "cooldown_s": 300 },
+    { "action": "smoke",        "where": ["home", "out"], "weight": 1, "min_s": 60,  "max_s": 120, "cooldown_s": 900 },
+    { "action": "drink",        "where": ["home", "out"], "when": {"any": [{"place": "bar"}, {"present_count": {"within_m": 15, "op": "gte", "value": 4}}]}, "weight": 1, "min_s": 45,  "max_s": 90,  "cooldown_s": 900 },
+    { "action": "eat",          "where": ["home"],        "when": {"any": [{"day_part": "morning"}, {"time_between": [12, 14]}, {"day_part": "evening"}]}, "weight": 1, "min_s": 60,  "max_s": 120, "cooldown_s": 1800 },
+    { "action": "stand_idle",         "where": ["home", "out"], "weight": 0.25, "min_s": 30, "max_s": 60, "announce": 0 },
+    { "action": "stand_hands_back",   "where": ["home", "out"], "weight": 0.25, "min_s": 30, "max_s": 60, "announce": 0 },
+    { "action": "stand_arms_crossed", "where": ["home", "out"], "weight": 0.25, "min_s": 30, "max_s": 60, "announce": 0 },
+    { "action": "stand_arm_across",   "where": ["home", "out"], "weight": 0.25, "min_s": 30, "max_s": 60, "rigs": ["woman_base"], "announce": 0 }
+  ]
+}

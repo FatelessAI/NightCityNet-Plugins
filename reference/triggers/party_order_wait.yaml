@@ -1,0 +1,13 @@
+name: party_order_wait
+description: "V told them to wait"
+eventCriteria:
+  eventType: "party.order"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "wait" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (V has just told you to wait here)
+nightcitynet:
+  who: ["npc"]

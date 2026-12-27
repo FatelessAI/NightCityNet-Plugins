@@ -25,6 +25,7 @@ index.json                  # written by build-index.yml, never by hand
 bans.json, curated.json, hidden.json
 schemas/                    # what a manifest and each kind of file may contain
 docs/AUTHORING.md           # the guide the review judges by
+reference/                  # some of NightCityNet's own files, for comparison
 tests/                      # tests of hub.json and the schemas
 plugins/
   {author}/
@@ -73,7 +74,7 @@ Then, in this repo's folder, with `HUB_DIR` set to this folder and `VALIDATOR_DI
 node --test ../SkyrimNet-Plugins/tests/repo-tree.test.mjs tests/rules.test.mjs
 ```
 
-`tests.yml` does the same on GitHub when the settings, schemas or tests change, and by hand from the Actions page.
+`tests.yml` does the same on GitHub when the settings, schemas, tests or reference files change, and by hand from the Actions page.
 
 ## Review process
 

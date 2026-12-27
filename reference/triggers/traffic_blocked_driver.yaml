@@ -1,0 +1,14 @@
+name: traffic_blocked_driver
+description: "a driver stuck behind somebody shouts at them"
+eventCriteria:
+  eventType: "traffic.blocked"
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: "blocked" }
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    {% if existsIn(event_json, "blockerName") %}{% set who = event_json.blockerName %}{% else %}{% set who = "the driver in front" %}{% endif %}({% if event_json.blockerKind == "v_on_foot" %}{{ who }} is standing in the road right in front of your car{% else if existsIn(event_json, "blockerCar") %}{{ who }} has stopped {{ event_json.blockerCar }} in the lane right in front of your car{% else %}{{ who }} has stopped in the lane right in front of your car{% endif %}, and you have been stuck there for {{ event_json.waitedS }} seconds.{% if event_json.honks %} You honked and it changed nothing.{% endif %} You shout one short line out of your window at them, and stay at the wheel.)
+nightcitynet:
+  who: ["driver"]
+  to: {"driver": "blocker"}

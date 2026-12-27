@@ -1,0 +1,7 @@
+{% if existsIn(ctx, "worldKnowledge") and length(ctx.worldKnowledge) > 0 %}
+## What you know
+Things you know that bear on this. Use what fits, in your own words, and only when it comes up.
+    {% for line in ctx.worldKnowledge %}
+- {{ line }}
+    {% endfor %}
+{% endif %}

@@ -1,0 +1,13 @@
+name: body_found
+description: "somebody found a body V left, and did not see V"
+eventCriteria:
+  eventType: "body.found"
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (You have just come across {{ event_json.who }} {% if event_json.outcome == "dead" %}lying dead{% else %}out cold on the ground{% endif %}. You did not see it happen and you have not seen who did it -- whoever it was could still be close. You are on alert now, searching the area. You cannot see anybody to talk to: what you say, you say under your breath or call out to your own people.)
+nightcitynet:
+  who: ["finder"]
+  window_s: 5
+  holdInFight: true

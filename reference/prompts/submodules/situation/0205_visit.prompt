@@ -1,0 +1,9 @@
+{% if existsIn(ctx, "speakerPlace") and existsIn(ctx.speakerPlace, "visit") %}
+    {% if ctx.speakerPlace.visit == "mq055" %}
+        {% if existsIn(ctx.speakerPlace, "withV") and ctx.speakerPlace.withV %}
+{{ playerName }} invited you to stay over at their place and you said yes -- you are there with them now.
+        {% else %}
+{{ playerName }} invited you to stay over at their place and you said yes -- you are there now, waiting for them to get home.
+        {% endif %}
+    {% endif %}
+{% endif %}

@@ -1,0 +1,13 @@
+name: npc_waiting_answer
+description: "a vanilla choice is up and V has not answered; their own reminder was held for this"
+eventCriteria:
+  eventType: "npc.waiting_answer"
+audience: target
+response:
+  type: direct_narration
+  content: |-
+    (V has not answered you for {{ event_json.waitedS }} seconds; you are still waiting on V's answer.)
+nightcitynet:
+  who: ["npc"]
+  newest_only: true
+  stale_s: 10

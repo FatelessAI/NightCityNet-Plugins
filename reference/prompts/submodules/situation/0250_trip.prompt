@@ -1,0 +1,24 @@
+{% if existsIn(ctx, "input") and existsIn(ctx.input, "method") and (ctx.input.method == "call" or ctx.input.method == "sms") and existsIn(ctx, "npcId") -%}
+    {% set tr = trip(ctx.npcId) -%}
+{% else -%}
+    {% set tr = null -%}
+{% endif %}
+{% if tr != null and existsIn(tr, "endedWhy") %}
+You set off {{ tr.toWords }} and did not get there: {{ tr.endedWhy }}. You are not on your way any more.
+{% else if tr != null %}
+You are on your way {{ tr.toWords -}}
+    {% if existsIn(tr, "byWords") -%}
+        {{ " " -}}
+        {{ tr.byWords -}}
+    {% endif -%}
+    {% if existsIn(tr, "street") -%}
+        {{ ", on " -}}
+        {{ tr.street -}}
+        {{ " right now" -}}
+    {% endif -%}
+    {% if existsIn(tr, "etaMin") -%}
+        {{ " -- about " -}}
+        {{ tr.etaMin -}}
+        {{ " minutes from there" -}}
+    {% endif %}.
+{% endif %}

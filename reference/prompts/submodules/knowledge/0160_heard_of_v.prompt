@@ -1,0 +1,10 @@
+{% if existsIn(ctx, "fameHeard") and ctx.fameHeard != "" and not ctx.knowsVName %}
+    {% if ctx.fameHeard == "trade" %}{% set fame_where = "in your line of work" %}{% else if ctx.fameHeard == "street" %}{% set fame_where = "on the street" %}{% else %}{% set fame_where = "around the city" %}{% endif %}
+## A name you have heard
+    {% if ctx.playerNamed %}
+The name {{ playerName }} gets talked about {{ fame_where }}, as a merc worth knowing about, and now you are face to face with them. You know the name carries weight, not what earned it.
+    {% else %}
+You have heard of a merc who goes by {{ playerName }}: the name gets talked about {{ fame_where }}. You do not know that merc's face. If this person gives that name, it means something to you, though you do not know what earned it.
+    {% endif %}
+It is talk, not something you lived: you do not bring it up unprompted.
+{% endif %}

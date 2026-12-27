@@ -1,6 +1,6 @@
 # NightCityNet Plugin License
 
-Version 1.0, [MONTH AND YEAR THE HUB OPENS].
+Version 1.0, December 2026.
 
 Every plugin published on the NightCityNet plugin hub is licensed under this document. It covers all of a plugin's files: prompts, triggers, actions, knowledge packs, character bios, the manifest, icons, and anything else in the plugin's directory.
 

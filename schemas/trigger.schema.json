@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/FatelessAI/NightCityNet-Plugins/main/schemas/trigger.schema.json",
+  "title": "NightCityNet Trigger",
+  "description": "One triggers/<name>.yaml file: when an event happens in the game, tell a character about it so they react. Every trigger of a submission is checked with this schema. It accepts what NightCityNet loads and is stricter in a few places: an operator NightCityNet does not know, a content without text, an empty description, a probability outside 0 to 1, and switches written in another way than true or false are refused here. Event names, field names and the roles in nightcitynet.who are not checked here. One rule is left to NightCityNet: it refuses a file where a rule without conditions stands beside a rule with conditions for the same event.",
+  "type": "object",
+  "required": ["name", "eventCriteria", "response"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The trigger's name. It must be the file's name without .yaml."
+    },
+    "description": {
+      "type": "string",
+      "description": "When the trigger fires. Read by people, not by the game."
+    },
+    "enabled": {
+      "type": "boolean",
+      "description": "false ships the trigger switched off."
+    },
+    "eventCriteria": {
+      "description": "The events that fire the trigger: one rule, or a list of up to 64. With a list, one matching rule is enough.",
+      "if": { "type": "array" },
+      "then": { "minItems": 1, "maxItems": 64, "items": { "$ref": "#/$defs/rule" } },
+      "else": { "$ref": "#/$defs/rule" }
+    },
+    "audience": {
+      "type": "string",
+      "description": "Who may react: player, originator, target, originator_or_target, everyone, nearby_npcs or enabled_virtual_npcs. Without nightcitynet.who it must be there, and only originator, target, originator_or_target, nearby_npcs and everyone name somebody NightCityNet can let react."
+    },
+    "response": {
+      "type": "object",
+      "required": ["type", "content"],
+      "description": "What the character is told.",
+      "properties": {
+        "type": {
+          "const": "direct_narration",
+          "description": "Always direct_narration. NightCityNet runs no other type."
+        },
+        "content": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "What just happened, told to the character who reacts. It is a template, so {{ event_json.field }} reads a field of the event."
+        },
+        "targetScope": {
+          "enum": ["triggering_actor", "player", "all_pinned_actors", "all_nearby_actors", "all_enabled_virtual_npcs"]
+        },
+        "targetName": { "type": "string" },
+        "eventType": { "type": "string" },
+        "promptTemplate": { "type": "string" },
+        "effectId": { "type": "string" },
+        "nearbyRadius": { "type": "number" }
+      }
+    },
+    "cooldownSeconds": {
+      "type": "integer",
+      "description": "After the trigger fired, it waits this many seconds."
+    },
+    "priority": {
+      "type": "integer",
+      "description": "When several triggers fit one event, the one with the highest number goes first."
+    },
+    "probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "The chance that the trigger fires. 1 is always."
+    },
+    "interrupt": { "type": "boolean" },
+    "nightcitynet": { "$ref": "#/$defs/nightcitynet" }
+  },
+  "if": {
+    "required": ["nightcitynet"],
+    "properties": { "nightcitynet": { "required": ["who"] } }
+  },
+  "then": {
+    "properties": {
+      "audience": {
+        "enum": [
+          "player",
+          "originator",
+          "target",
+          "originator_or_target",
+          "everyone",
+          "nearby_npcs",
+          "enabled_virtual_npcs"
+        ]
+      }
+    }
+  },
+  "else": {
+    "required": ["audience"],
+    "properties": {
+      "audience": { "enum": ["originator", "target", "originator_or_target", "nearby_npcs", "everyone"] }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "required": ["eventType"],
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The event's name, as body.found. An event of your own mod may have any name. \"*\" is every event."
+        },
+        "logicalOperator": {
+          "enum": ["AND", "OR"],
+          "description": "AND (the default): every condition must hold. OR: one is enough."
+        },
+        "schemaConditions": {
+          "type": "array",
+          "maxItems": 64,
+          "description": "Conditions on the event's fields.",
+          "items": { "$ref": "#/$defs/condition" },
+          "if": { "minItems": 1 },
+          "then": {
+            "contains": {
+              "type": "object",
+              "required": ["fieldPath"],
+              "properties": { "fieldPath": { "type": "string", "pattern": "\\S" } }
+            }
+          }
+        },
+        "conditions": false
+      }
+    },
+    "condition": {
+      "type": "object",
+      "required": ["operator"],
+      "properties": {
+        "fieldPath": {
+          "type": "string",
+          "description": "The field, with dots for a field inside a field."
+        },
+        "operator": {
+          "enum": [
+            "equals",
+            "not_equals",
+            "contains",
+            "not_contains",
+            "starts_with",
+            "ends_with",
+            "regex",
+            "greater_than",
+            "greater_equal",
+            "less_than",
+            "less_equal",
+            "length_equals",
+            "length_greater",
+            "length_less",
+            "has_field",
+            "not_has_field"
+          ]
+        },
+        "value": {
+          "type": ["string", "number", "boolean", "null"],
+          "description": "What the field is compared with: a text, a number, true or false."
+        },
+        "caseSensitive": { "type": "boolean" }
+      }
+    },
+    "nightcitynet": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "What only NightCityNet has.",
+      "properties": {
+        "who": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "\\S" },
+          "description": "Who may react, the first choice first: partner, party, named, or a role of the event."
+        },
+        "to": {
+          "type": "object",
+          "additionalProperties": { "type": "string" },
+          "description": "Whom each role speaks to, as a role of the event."
+        },
+        "window_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Events within this many seconds of each other get one answer together."
+        },
+        "holdInFight": {
+          "type": "boolean",
+          "description": "true keeps the reaction back while there is a fight."
+        },
+        "beats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100,
+          "description": "How many lines the talk it starts may have, the first one counted."
+        },
+        "quiet_after_own_action_s": {
+          "type": "number",
+          "minimum": 0,
+          "description": "A character whose own action caused the event does not react to it for this many seconds."
+        },
+        "newest_only": {
+          "type": "boolean",
+          "description": "true: only the newest of several waiting events counts."
+        },
+        "stale_s": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "A reaction that could not be said within this many seconds is dropped."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/FatelessAI/NightCityNet-Plugins/main/schemas/knowledge-pack.schema.json",
+  "title": "NightCityNet Knowledge Pack",
+  "description": "One knowledge/<name>.sknpack file: facts that characters know. The format is SkyrimNet's, version 3, with one block of NightCityNet's own on an entry that says who knows it and from when. Every pack of a submission is checked with this schema, and the review also checks that no key is used twice in a file. Whether a person, a group or a quest exists is checked by NightCityNet, not here.",
+  "type": "object",
+  "required": ["skyrimnet_knowledge_pack"],
+  "additionalProperties": false,
+  "properties": {
+    "skyrimnet_knowledge_pack": {
+      "type": "object",
+      "required": ["format_version", "name", "entries"],
+      "additionalProperties": false,
+      "properties": {
+        "format_version": {
+          "const": 3,
+          "description": "The version of the file format. Only 3 is read."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The pack's name in the panel."
+        },
+        "description": {
+          "type": "string",
+          "description": "What the pack is about."
+        },
+        "version": {
+          "type": "string",
+          "description": "The pack's own version. It has nothing to do with the plugin's."
+        },
+        "entries": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/entry" },
+          "description": "The facts."
+        },
+        "author": { "type": "string", "description": "SkyrimNet's field. Not used." },
+        "exported_at": { "type": "string", "description": "SkyrimNet's field. Not used." },
+        "entry_count": { "type": "integer", "description": "SkyrimNet's field. Not used." },
+        "npc_groups": { "type": "array", "description": "SkyrimNet's field. Not used." },
+        "nightcitynet": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "copy_of": {
+              "type": "string",
+              "description": "Written by NightCityNet's panel: the pack this one was copied from."
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": ["key", "content"],
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,64}$",
+          "description": "The entry's name within the file. Keep it the same in every version of the pack."
+        },
+        "content": {
+          "type": "string",
+          "pattern": "\\S",
+          "maxLength": 4000,
+          "description": "The fact, as something a person knows."
+        },
+        "display_name": {
+          "type": "string",
+          "description": "The entry's title in the panel. It also counts when NightCityNet looks for facts that fit the talk."
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Words that bring the fact up when somebody says them."
+        },
+        "importance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Which fact goes first when several fit. 0.5 when left out."
+        },
+        "always_inject": {
+          "type": "boolean",
+          "description": "true puts the fact into every prompt of everybody who knows it."
+        },
+        "knowledge_key": {
+          "type": ["string", "null"],
+          "description": "Of several entries with the same knowledge_key only one is used."
+        },
+        "condition_expr": {
+          "type": "string",
+          "maxLength": 0,
+          "description": "Must be empty when it is there. Its conditions are Skyrim's; use nightcitynet.who and nightcitynet.when."
+        },
+        "type": { "type": "string", "description": "SkyrimNet's field. Not used." },
+        "emotion": { "type": "string", "description": "SkyrimNet's field. Not used." },
+        "location": { "type": "string", "description": "SkyrimNet's field. Not used." },
+        "nightcitynet": { "$ref": "#/$defs/nightcitynet" }
+      }
+    },
+    "nightcitynet": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Limits the fact to some people, or to a part of the story. Leave out who for everybody, and when for the whole game.",
+      "properties": {
+        "who": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "The people and groups who know it. One of them is enough.",
+          "properties": {
+            "npcs": { "$ref": "#/$defs/names" },
+            "factions": { "$ref": "#/$defs/names" }
+          },
+          "anyOf": [
+            { "required": ["npcs"], "properties": { "npcs": { "minItems": 1 } } },
+            { "required": ["factions"], "properties": { "factions": { "minItems": 1 } } }
+          ]
+        },
+        "when": { "$ref": "#/$defs/when" },
+        "copy_of": {
+          "type": "string",
+          "description": "Written by NightCityNet's panel: the entry this one was copied from."
+        }
+      }
+    },
+    "names": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "when": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Exactly one of: a fact with its value, all (every condition holds) or any (one is enough).",
+      "properties": {
+        "fact": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A fact of the game's story, or quest: and the quest's id."
+        },
+        "op": { "enum": ["eq", "ne", "gte", "lte"], "description": "How the fact is compared. eq when left out." },
+        "value": { "type": "integer", "description": "What it is compared with. 1 when left out." },
+        "all": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/when" } },
+        "any": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/when" } }
+      },
+      "oneOf": [{ "required": ["fact"] }, { "required": ["all"] }, { "required": ["any"] }],
+      "if": {
+        "required": ["fact"],
+        "properties": { "fact": { "type": "string", "pattern": "^quest:" } }
+      },
+      "then": {
+        "properties": {
+          "op": { "const": "eq" },
+          "value": { "enum": [0, 1], "description": "1: the quest is finished. 0: it is not finished yet." }
+        }
+      }
+    }
+  }
+}

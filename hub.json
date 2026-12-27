@@ -1,0 +1,38 @@
+{
+  "id": "nightcitynet",
+  "name": "NightCityNet",
+  "version_key": "min_host_version",
+  "reserved_author": "nightcitynet",
+  "stats_url": "https://fateless.ai/v1/hubs/nightcitynet/stats",
+  "roots": [
+    {
+      "segment": "prompts",
+      "category": "prompts",
+      "extension": ".prompt",
+      "path_pattern": "^prompts/(submodules/(character_bio|johnny|knowledge|persona|role|rules|situation)/[0-9][^/]*|(?!(submodules|characters)/).+)$",
+      "path_help": "A prompt piece goes in prompts/submodules/<section>/ and its name starts with a number, as 0500_name.prompt. Sections: character_bio, johnny, knowledge, persona, role, rules, situation. Character sheets (prompts/characters/) cannot be in a plugin."
+    },
+    {
+      "segment": "triggers",
+      "category": "triggers",
+      "extension": ".yaml",
+      "flat": true,
+      "schema": "trigger.schema.json"
+    },
+    {
+      "segment": "knowledge",
+      "category": "knowledge",
+      "extension": ".sknpack",
+      "flat": true
+    },
+    {
+      "segment": "idle",
+      "category": "idle",
+      "extension": ".json",
+      "flat": true,
+      "path_pattern": "^idle/activities\\.json$",
+      "path_help": "NightCityNet reads one file here: idle/activities.json.",
+      "schema": "idle-activities.schema.json"
+    }
+  ]
+}

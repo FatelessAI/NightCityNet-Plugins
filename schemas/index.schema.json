@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/FatelessAI/NightCityNet-Plugins/main/schemas/index.schema.json",
+  "title": "NightCityNet Plugins Index",
+  "description": "index.json: one entry per plugin, written by build-index.yml and never by hand. It holds what is needed to browse, search and sort, and the version history that install, update and rollback use. Everything else is in the plugin's own manifest.json. It has the shape of SkyrimNet's index, with min_host_version as the version key and this hub's own folders in contents.",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "plugins"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 2,
+      "description": "The version of the entry shape. NightCityNet refuses a version it does not know."
+    },
+    "generated_at": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "When a rebuild last changed something. Null before the first one."
+    },
+    "stats_as_of": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "The date of the fateless.ai counts the stats were last taken from. Null when there were none yet. When fateless.ai cannot be reached, the old counts and this date stay."
+    },
+    "plugins": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/pluginEntry" }
+    }
+  },
+  "$defs": {
+    "pluginEntry": {
+      "type": "object",
+      "required": [
+        "id",
+        "plugin_id",
+        "type",
+        "title",
+        "tagline",
+        "author",
+        "tags",
+        "nsfw",
+        "icon",
+        "mods",
+        "first_published",
+        "last_updated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^plugins/[A-Za-z0-9_-]{1,64}/[A-Za-z0-9_-]{1,64}$",
+          "maxLength": 200,
+          "description": "The plugin's directory: 'plugins/{author}/{slug}'. hidden.json and curated.json name plugins by it."
+        },
+        "plugin_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]{1,64}\\.[a-z0-9_-]{1,64}$",
+          "maxLength": 129,
+          "description": "The plugin's id '{author}.{slug}' from manifest.json."
+        },
+        "type": {
+          "enum": ["bundle", "listing"],
+          "description": "From manifest.json."
+        },
+        "external_url": {
+          "type": "string",
+          "pattern": "^https://",
+          "minLength": 12,
+          "maxLength": 2000,
+          "description": "From manifest.json. Only a listing has it."
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "tagline": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "author": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "From manifest.json. Every bundle has it; a listing only when it declares one."
+        },
+        "min_host_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 50,
+          "description": "From manifest.json: the lowest NightCityNet version the bundle needs."
+        },
+        "history": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "The published versions, newest first, read from git. Each one names the newest commit at which the plugin had that version. An install or update takes the first entry, a rollback an earlier one. For a listing it only carries the notes.",
+          "items": {
+            "type": "object",
+            "required": ["version", "commit", "date"],
+            "additionalProperties": false,
+            "properties": {
+              "version": { "type": "string", "minLength": 1, "maxLength": 50 },
+              "commit": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{40}$",
+                "description": "The commit the plugin's files are downloaded at."
+              },
+              "date": { "type": "string", "format": "date-time" },
+              "changelog": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2000,
+                "description": "The manifest's changelog at that commit. Absent when it had none."
+              }
+            }
+          }
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "minLength": 1, "maxLength": 50 }
+        },
+        "nsfw": {
+          "type": "boolean",
+          "description": "From manifest.json."
+        },
+        "icon": { "type": "string", "minLength": 1, "maxLength": 50 },
+        "languages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^[a-z]{2}$" },
+          "description": "From manifest.json. Absent when the manifest declares none."
+        },
+        "language": {
+          "type": "string",
+          "pattern": "^[a-z]{2}$",
+          "description": "The first code of languages, present exactly when it is."
+        },
+        "image": {
+          "type": "object",
+          "required": ["file", "sha", "commit", "width", "height"],
+          "additionalProperties": false,
+          "description": "The cover image, when the manifest names one that exists and can be read. Its address is https://raw.githubusercontent.com/{owner}/{repo}/{commit}/{id}/{file}.",
+          "properties": {
+            "file": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}\\.(png|jpg|jpeg)$" },
+            "sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$",
+              "description": "The git blob hash of the image."
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$",
+              "description": "The newest commit that changed the image."
+            },
+            "width": { "type": "integer", "minimum": 1 },
+            "height": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "contents": {
+          "type": "object",
+          "required": ["triggers", "prompts", "knowledge", "idle"],
+          "additionalProperties": false,
+          "description": "How many files the bundle has in each folder. The keys are the categories in hub.json. A listing has no contents.",
+          "properties": {
+            "triggers": { "type": "integer", "minimum": 0 },
+            "prompts": { "type": "integer", "minimum": 0 },
+            "knowledge": { "type": "integer", "minimum": 0 },
+            "idle": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "mods": {
+          "type": "array",
+          "maxItems": 50,
+          "description": "From manifest.json. Always there, empty when the plugin names no mod.",
+          "items": {
+            "type": "object",
+            "required": ["name", "file", "required"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+              "file": {
+                "type": "string",
+                "maxLength": 255,
+                "pattern": "^(?!(?:.*/)?\\.{1,2}/)(?:archive/pc/mod/[^<>:\"/\\\\|?*\\u0000-\\u001f]+\\.(?:archive|xl)|r6/scripts/(?:[^<>:\"/\\\\|?*\\u0000-\\u001f]+/)*[^<>:\"/\\\\|?*\\u0000-\\u001f]+\\.reds|r6/tweaks/(?:[^<>:\"/\\\\|?*\\u0000-\\u001f]+/)*[^<>:\"/\\\\|?*\\u0000-\\u001f]+\\.(?:yaml|yml|tweak)|red4ext/plugins/(?:[^<>:\"/\\\\|?*\\u0000-\\u001f]+/)+[^<>:\"/\\\\|?*\\u0000-\\u001f]+\\.dll|bin/x64/plugins/cyber_engine_tweaks/mods/[^<>:\"/\\\\|?*\\u0000-\\u001f]+/init\\.lua|mods/[^<>:\"/\\\\|?*\\u0000-\\u001f]+/info\\.json)$",
+                "description": "The mod's file from manifest.json, in lower case."
+              },
+              "required": { "type": "boolean" }
+            }
+          }
+        },
+        "hidden": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Only there when the plugin is hidden. Copied from hidden.json, so that the author can see the reason.",
+          "properties": {
+            "reason": { "type": ["string", "null"] },
+            "hidden_at": { "type": ["string", "null"] },
+            "moderator": { "type": ["string", "null"] }
+          }
+        },
+        "curated": {
+          "type": "boolean",
+          "description": "Only there, and true, for a plugin in curated.json."
+        },
+        "stats": {
+          "type": "object",
+          "required": ["downloads", "endorsements"],
+          "additionalProperties": false,
+          "description": "Counts from fateless.ai, taken over every hour. No stats means not known, never zero.",
+          "properties": {
+            "downloads": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Installs, updates and rollbacks. For a listing, how often its link was opened."
+            },
+            "endorsements": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "first_published": { "type": "string", "format": "date-time" },
+        "last_updated": { "type": "string", "format": "date-time" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "bundle" } }, "required": ["type"] },
+          "then": { "required": ["contents", "version", "min_host_version", "history"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "listing" } }, "required": ["type"] },
+          "then": {
+            "required": ["external_url"],
+            "not": { "required": ["contents"] }
+          }
+        }
+      ]
+    }
+  }
+}

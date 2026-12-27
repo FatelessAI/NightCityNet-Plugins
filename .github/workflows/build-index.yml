@@ -1,0 +1,116 @@
+name: Build plugin index
+
+# Rebuilds index.json from plugins/*, hidden.json and curated.json, and pushes
+# it straight to main. main is protected, so the push uses a token of the bot
+# GitHub App that is in the ruleset's bypass list.
+#
+# Triggers:
+#   - push to main when plugins/**, hidden.json or curated.json changes. The
+#     review merges with an App token, and such a merge does fire `push`.
+#   - workflow_dispatch, for a rebuild by hand.
+#   - every hour, for the download and endorsement counts. They live on
+#     fateless.ai (`stats_url` in hub.json), and nothing in this repo changes
+#     when a plugin is installed, so only a clock can refresh them. When nothing
+#     but timestamps would change, the script leaves index.json alone and nothing
+#     is committed. Off the hour (:38) so the run does not wait behind everyone
+#     else's. GitHub switches scheduled workflows off after 60 days without
+#     activity in the repo; a merge or a workflow_dispatch switches them on again.
+#
+# Required secrets:
+#   BOT_APP_ID          - App ID of the bot App.
+#   BOT_APP_PRIVATE_KEY - full PEM contents of the App's private key.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'plugins/**'
+      - 'hidden.json'
+      - 'curated.json'
+  schedule:
+    - cron: "38 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read   # job-level token only reads; the bot App token is what writes
+
+concurrency:
+  group: build-index
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Mint bot App installation token
+        id: app-token
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.BOT_APP_ID }}
+          private-key: ${{ secrets.BOT_APP_PRIVATE_KEY }}
+
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          # Full history is REQUIRED, not an optimization: build-index.mjs
+          # derives first_published/last_updated AND each bundle's version
+          # `history` (version -> commit SHA) from git log. A shallow clone
+          # would silently emit truncated history, which is what the in-game
+          # installer resolves rollbacks against.
+          fetch-depth: 0
+          # Use the bot App's token for the local remote so `git push` later
+          # authenticates as the App (which is in the ruleset bypass list).
+          token: ${{ steps.app-token.outputs.token }}
+
+      # The scripts are shared by all hubs and live in one repo. They work on the
+      # current folder, which is this hub, and read its rules from hub.json.
+      - name: Checkout the shared scripts
+        uses: actions/checkout@v4
+        with:
+          repository: FatelessAI/SkyrimNet-Plugins
+          ref: main
+          path: .validator
+          sparse-checkout: .github/scripts
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build index
+        run: node .validator/.github/scripts/build-index.mjs
+
+      - name: Resolve bot user id
+        id: bot-user
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          # The bot App's noreply email is `<userId>+<slug>[bot]@users.noreply.github.com`
+          # — use that exactly so GitHub marks the resulting commits as
+          # Verified-by-this-App rather than unverified.
+          slug='${{ steps.app-token.outputs.app-slug }}'
+          user_id=$(gh api "/users/${slug}[bot]" --jq .id)
+          echo "slug=${slug}" >> "$GITHUB_OUTPUT"
+          echo "user-id=${user_id}" >> "$GITHUB_OUTPUT"
+
+      - name: Push rebuilt index to main
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- index.json; then
+            echo "index.json unchanged — nothing to push"
+            exit 0
+          fi
+          git config user.name  "${{ steps.bot-user.outputs.slug }}[bot]"
+          git config user.email "${{ steps.bot-user.outputs.user-id }}+${{ steps.bot-user.outputs.slug }}[bot]@users.noreply.github.com"
+          git add index.json
+          # [skip ci] is defensive — the file-path filter on this
+          # workflow's `push` trigger already excludes index.json, so the
+          # rebuild commit wouldn't re-fire build-index even without it,
+          # but the marker prevents unrelated future workflows that might
+          # listen on broader paths from looping back here.
+          git commit -m "chore: rebuild index.json [skip ci]"
+          git push origin HEAD:main

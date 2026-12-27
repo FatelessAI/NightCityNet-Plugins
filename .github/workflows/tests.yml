@@ -1,0 +1,71 @@
+name: Hub rules tests
+
+# Tests this hub's rules: hub.json, the schemas and, once it is there, the
+# reference folder. The scripts are shared by all hubs and live in another repo,
+# so the job checks out both. It also runs every plugin on main through the
+# validator again.
+#
+# Not run for plugins: a plugin's pull request is checked by the review. A change
+# of the shared scripts does not start it either; run it by hand after one.
+
+on:
+  pull_request:
+    paths:
+      - 'hub.json'
+      - 'schemas/**'
+      - 'reference/**'
+      - 'tests/**'
+      - '.github/workflows/tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'hub.json'
+      - 'schemas/**'
+      - 'reference/**'
+      - 'tests/**'
+      - '.github/workflows/tests.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout this hub
+        uses: actions/checkout@v4
+        with:
+          path: hub
+          persist-credentials: false
+
+      - name: Checkout the shared scripts
+        uses: actions/checkout@v4
+        with:
+          repository: FatelessAI/SkyrimNet-Plugins
+          ref: main
+          path: validator
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: validator/.github/scripts/package-lock.json
+
+      - name: Install script dependencies
+        working-directory: validator/.github/scripts
+        run: npm ci --prefer-offline --no-audit --no-fund
+
+      - name: Run tests
+        env:
+          HUB_DIR: ${{ github.workspace }}/hub
+          VALIDATOR_DIR: ${{ github.workspace }}/validator
+        run: node --test validator/tests/repo-tree.test.mjs hub/tests/rules.test.mjs

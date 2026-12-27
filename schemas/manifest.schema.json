@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/FatelessAI/NightCityNet-Plugins/main/schemas/manifest.schema.json",
+  "title": "NightCityNet Plugin Manifest",
+  "description": "Metadata of a plugin. One manifest.json per plugin directory. It is SkyrimNet's manifest with three differences: the version key is min_host_version, there is no invocation block because there are no actions, and a mod's file is a path inside the game folder. Rules between files (the id matches the path and the author, strict version numbers, titles used once, where each file goes, a trigger's name equals its file name) are checked by the shared validate.mjs in SkyrimNet-Plugins, with this repo's hub.json.",
+  "type": "object",
+  "required": ["id", "type", "title", "tagline", "description", "author", "nsfw", "icon"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]{1,64}\\.[a-z0-9_-]{1,64}$",
+      "maxLength": 129,
+      "description": "The plugin's id: '{author}.{slug}'. Each part is lowercase [a-z0-9_-] with no dots, because the dot separates them. It is the name of the plugin's folder when it is installed, and it must match the path in this repo and the author field. The author 'nightcitynet' and every author starting with 'nightcitynet-' are reserved for official content."
+    },
+    "type": {
+      "enum": ["bundle", "listing"],
+      "description": "'bundle' ships its files here. 'listing' is only a link to a mod hosted somewhere else, and needs external_url. A listing is never installed, so it has no min_host_version and no content files."
+    },
+    "external_url": {
+      "type": "string",
+      "pattern": "^https://",
+      "minLength": 12,
+      "maxLength": 2000,
+      "description": "Required for a listing, forbidden for a bundle. Must be an https:// address."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The plugin's name. No two plugins on this hub may have the same title (checked by validate.mjs)."
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "One line shown on browse cards. Included in index.json."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000,
+      "description": "The full text of the plugin's page, in restricted markdown. Not included in index.json."
+    },
+    "author": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "The author's fateless.ai username, filled in from the sign-in when the plugin is published. The directory plugins/{author}/{slug}/ uses it, and bans are keyed on it."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "The plugin's version. Must be strict semver (MAJOR.MINOR.PATCH, with an optional pre-release or build part). Updates, rollbacks and the choice between two copies of a plugin depend on it. Checked by validate.mjs, so that the message can say what is wrong."
+    },
+    "min_host_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "The lowest NightCityNet version this plugin needs. Required for a bundle, absent for a listing. NightCityNet fills in its own version when the plugin is published. Must be strict semver, because it is compared with the player's version."
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 50
+      },
+      "description": "Short keywords for searching."
+    },
+    "changelog": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "What changed in THIS version, written by the author, in restricted markdown. It describes one version only: the index keeps the note of every earlier version from git. It needs a version to belong to, on a listing too."
+    },
+    "languages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]{2}$" },
+      "description": "Optional. The languages the content is written in, as lowercase ISO 639-1 codes ('en', 'de'), the most important first. Left out means not declared, not English."
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2}$",
+      "description": "The older form of languages, for one language. Still read; new manifests use languages."
+    },
+    "nsfw": {
+      "type": "boolean",
+      "description": "Must accurately reflect whether the plugin contains adult/explicit content. Understating (content is NSFW but flag is false) is a content-review reject reason. Overstating is always fine."
+    },
+    "icon": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50,
+      "description": "The name of a Lucide icon, shown on browse cards when the plugin has no image. A name that is not known shows the default icon."
+    },
+    "image": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,64}\\.(png|jpg|jpeg)$",
+      "description": "Optional. The file name of the plugin's one cover image, which sits beside manifest.json. PNG or JPEG, 16:9 (within 1%; for example 1280×720 or 1920×1080), 640–2048px wide, at most 5 MB. It is shown on the hub site and on the plugin's Discord thread and is never installed. Reviewed under the image rules in docs/AUTHORING.md."
+    },
+    "mods": {
+      "type": "array",
+      "maxItems": 50,
+      "description": "The Cyberpunk 2077 mods this plugin works with. NightCityNet compares each file with the player's game, ignoring upper and lower case.",
+      "items": {
+        "type": "object",
+        "required": ["name", "file", "required"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "file": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 255,
+            "pattern": "^(?!(?:.*/)?\\.{1,2}/)(?:archive/pc/mod/[^<>:\"/\\\\|?*\\u0000-\\u001f]+\\.(?:archive|xl)|r6/scripts/(?:[^<>:\"/\\\\|?*\\u0000-\\u001f]+/)*[^<>:\"/\\\\|?*\\u0000-\\u001f]+\\.reds|r6/tweaks/(?:[^<>:\"/\\\\|?*\\u0000-\\u001f]+/)*[^<>:\"/\\\\|?*\\u0000-\\u001f]+\\.(?:yaml|yml|tweak)|red4ext/plugins/(?:[^<>:\"/\\\\|?*\\u0000-\\u001f]+/)+[^<>:\"/\\\\|?*\\u0000-\\u001f]+\\.dll|bin/x64/plugins/cyber_engine_tweaks/mods/[^<>:\"/\\\\|?*\\u0000-\\u001f]+/init\\.lua|mods/[^<>:\"/\\\\|?*\\u0000-\\u001f]+/info\\.json)$",
+            "description": "One file of the mod, as a path inside the game folder with '/'. An archive: archive/pc/mod/Name.archive or .xl. A redscript mod: r6/scripts/Name/Name.reds. TweakXL: r6/tweaks/Name/Name.yaml, .yml or .tweak. A RED4ext plugin: red4ext/plugins/Name/Name.dll. Cyber Engine Tweaks: bin/x64/plugins/cyber_engine_tweaks/mods/Name/init.lua. REDmod: mods/Name/info.json. A mod with no file of its own is named in the description instead."
+          },
+          "required": {
+            "type": "boolean",
+            "description": "true when the plugin makes no sense without the mod."
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "maxItems": 20,
+      "description": "For a pull request made by hand: other things the player has to install, as plain names. Shown on the plugin's page. A plugin published from inside NightCityNet does not have it, so name such a thing in the description.",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 200
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "listing" } }, "required": ["type"] },
+      "then": {
+        "required": ["external_url"],
+        "dependentRequired": { "changelog": ["version"] }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "bundle" } }, "required": ["type"] },
+      "then": {
+        "required": ["version", "min_host_version"],
+        "not": { "required": ["external_url"] }
+      }
+    }
+  ]
+}

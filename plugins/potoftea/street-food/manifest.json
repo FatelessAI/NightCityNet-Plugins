@@ -1,9 +1,10 @@
 {
   "author": "potoftea",
-  "changelog": "First version.",
+  "changelog": "Adds a cover picture. Nothing in the game changes.",
   "description": "Ask people about pizza, ramen or a good diner, and they know the places and brands from the game, from Tom's Diner to Buck-A-Slice. Somebody who gets into a car with you may want to stop for a bite. Around noon and in the evening, people who know you may bring up food.\n\nWith **NPCs pass the time** switched on in NightCityNet's settings (it is off at first), the people it moves, such as those who are with you, also eat more often, and outside too. That changes two idle activities, `eat` and `seated_eat`. Takes nothing out.",
   "icon": "puzzle",
   "id": "potoftea.street-food",
+  "image": "cover.jpg",
   "min_host_version": "0.2.14",
   "mods": [],
   "nsfw": false,
@@ -16,5 +17,5 @@
   ],
   "title": "Street Food",
   "type": "bundle",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

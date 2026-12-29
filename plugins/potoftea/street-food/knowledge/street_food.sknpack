@@ -1,0 +1,106 @@
+{
+  "skyrimnet_knowledge_pack": {
+    "format_version": 3,
+    "name": "Street Food",
+    "description": "Where and what Night City eats",
+    "version": "1.0.0",
+    "entries": [
+      {
+        "key": "toms_diner",
+        "content": "Tom's Diner in Little China looks like something from before the Collapse and hardly ever closes. Tom still cooks there himself.",
+        "display_name": "Tom's Diner",
+        "tags": [
+          "Tom's Diner",
+          "diner",
+          "diners",
+          "place to eat",
+          "somewhere to eat",
+          "where to eat"
+        ],
+        "importance": 0.5
+      },
+      {
+        "key": "buck_a_slice",
+        "content": "Buck-A-Slice sells pizza at one eddie a slice all over the city. People say it tastes like styrofoam.",
+        "display_name": "Buck-A-Slice",
+        "tags": [
+          "Buck-A-Slice",
+          "Buck a slice",
+          "pizza",
+          "pizzas"
+        ],
+        "importance": 0.5
+      },
+      {
+        "key": "capitan_caliente",
+        "content": "Capitán Caliente is an old, cheap burrito and taco chain with places all over town.",
+        "display_name": "Capitán Caliente",
+        "tags": [
+          "Capitán Caliente",
+          "Capitan Caliente",
+          "taco",
+          "tacos",
+          "burrito",
+          "burritos"
+        ],
+        "importance": 0.5
+      },
+      {
+        "key": "scop",
+        "content": "Most of what is sold as meat in Night City is scop: farmed worms, ground up, dyed and flavored.",
+        "display_name": "Scop",
+        "tags": [
+          "scop",
+          "synthetic meat",
+          "real meat",
+          "burger",
+          "burgers"
+        ],
+        "importance": 0.5
+      },
+      {
+        "key": "protein_farms",
+        "content": "More than half of the city's meat substitute comes from Biotechnica's farms south of Pacifica.",
+        "display_name": "Protein farms",
+        "tags": [
+          "protein farm",
+          "protein farms",
+          "Biotechnica"
+        ],
+        "importance": 0.5
+      },
+      {
+        "key": "eezybeef",
+        "content": "EEZYBEEF is All Foods' synthetic beef, sold as both tasty and healthy.",
+        "display_name": "EEZYBEEF",
+        "tags": [
+          "EEZYBEEF",
+          "All Foods"
+        ],
+        "importance": 0.5
+      },
+      {
+        "key": "nicola",
+        "content": "NiCola is a Japanese soda with a flavor for everybody, Classic, Peach and Sakura among them.",
+        "display_name": "NiCola",
+        "tags": [
+          "NiCola",
+          "soda",
+          "sodas"
+        ],
+        "importance": 0.5
+      },
+      {
+        "key": "kabuki_ramen",
+        "content": "The stalls around the Kabuki roundabout sell ramen until the early hours.",
+        "display_name": "Ramen in Kabuki",
+        "tags": [
+          "ramen",
+          "noodles",
+          "Kabuki Market"
+        ],
+        "importance": 0.5
+      }
+    ]
+  }
+}

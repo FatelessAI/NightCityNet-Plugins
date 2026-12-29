@@ -1,0 +1,6 @@
+{
+  "activities": [
+    { "action": "eat", "where": ["home", "out"], "weight": 3 },
+    { "action": "seated_eat", "where": ["home", "out"], "weight": 3 }
+  ]
+}

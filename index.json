@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T18:59:00.805Z",
-  "stats_as_of": "2026-12-29T18:59:00.749Z",
+  "generated_at": "2026-12-29T20:04:43.972Z",
+  "stats_as_of": "2026-12-29T20:04:43.894Z",
   "plugins": [
     {
       "id": "plugins/potoftea/street-food",
@@ -20,10 +20,16 @@
       "icon": "puzzle",
       "mods": [],
       "first_published": "2026-12-29T18:58:41Z",
-      "last_updated": "2026-12-29T18:58:41Z",
-      "version": "1.0.0",
+      "last_updated": "2026-12-29T20:04:23Z",
+      "version": "1.0.1",
       "min_host_version": "0.2.14",
       "history": [
+        {
+          "version": "1.0.1",
+          "commit": "686824c50908d475e7a99a6a96585c0c3c9307f1",
+          "date": "2026-12-29T20:04:23Z",
+          "changelog": "Adds a cover picture. Nothing in the game changes."
+        },
         {
           "version": "1.0.0",
           "commit": "514f37aaf1be1ef921d44ff3959d859f767dc455",
@@ -31,6 +37,13 @@
           "changelog": "First version."
         }
       ],
+      "image": {
+        "file": "cover.jpg",
+        "sha": "f42205a070bc917d51f6c0398f2efa5381510846",
+        "commit": "686824c50908d475e7a99a6a96585c0c3c9307f1",
+        "width": 1920,
+        "height": 1080
+      },
       "contents": {
         "triggers": 1,
         "prompts": 1,
@@ -38,7 +51,7 @@
         "idle": 1
       },
       "stats": {
-        "downloads": 0,
+        "downloads": 1,
         "endorsements": 0
       }
     }

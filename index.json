@@ -1,6 +1,46 @@
 {
   "schema_version": 2,
-  "generated_at": null,
-  "stats_as_of": null,
-  "plugins": []
+  "generated_at": "2026-12-29T18:59:00.805Z",
+  "stats_as_of": "2026-12-29T18:59:00.749Z",
+  "plugins": [
+    {
+      "id": "plugins/potoftea/street-food",
+      "plugin_id": "potoftea.street-food",
+      "type": "bundle",
+      "title": "Street Food",
+      "tagline": "People in Night City know where to eat, and get hungry on the road.",
+      "author": "potoftea",
+      "tags": [
+        "food",
+        "street life",
+        "knowledge",
+        "idle"
+      ],
+      "nsfw": false,
+      "icon": "puzzle",
+      "mods": [],
+      "first_published": "2026-12-29T18:58:41Z",
+      "last_updated": "2026-12-29T18:58:41Z",
+      "version": "1.0.0",
+      "min_host_version": "0.2.14",
+      "history": [
+        {
+          "version": "1.0.0",
+          "commit": "514f37aaf1be1ef921d44ff3959d859f767dc455",
+          "date": "2026-12-29T18:58:41Z",
+          "changelog": "First version."
+        }
+      ],
+      "contents": {
+        "triggers": 1,
+        "prompts": 1,
+        "knowledge": 1,
+        "idle": 1
+      },
+      "stats": {
+        "downloads": 0,
+        "endorsements": 0
+      }
+    }
+  ]
 }

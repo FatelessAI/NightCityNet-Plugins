@@ -1,0 +1,13 @@
+name: street_food_on_the_road
+description: When somebody who is with V gets into a car, they sometimes say they could eat and where to stop.
+eventCriteria:
+  eventType: vehicle.ride
+  schemaConditions:
+    - { fieldPath: outcome, operator: equals, value: in }
+cooldownSeconds: 1800
+probability: 0.35
+response:
+  type: direct_narration
+  content: (You have just got into the car, and you notice how hungry you are. Say in one short line what you could eat, or where to stop for it.)
+nightcitynet:
+  who: [rider]

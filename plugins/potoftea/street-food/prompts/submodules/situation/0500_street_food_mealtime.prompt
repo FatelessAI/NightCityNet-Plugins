@@ -1,0 +1,6 @@
+{% set ck = clock() %}
+{% if ck != null and ctx.knownToNpc and ctx.delivery == "spoken" %}
+{% if ck.hour == 12 or ck.hour == 13 or ck.hour == 19 or ck.hour == 20 %}
+- It is about time to eat. If the talk is easy and food has not come up yet, you may bring it up.
+{% endif %}
+{% endif %}

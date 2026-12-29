@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T20:04:43.972Z",
-  "stats_as_of": "2026-12-29T20:04:43.894Z",
+  "generated_at": "2026-12-29T20:38:23.438Z",
+  "stats_as_of": "2026-12-29T20:38:23.389Z",
   "plugins": [
     {
       "id": "plugins/potoftea/street-food",
@@ -51,7 +51,7 @@
         "idle": 1
       },
       "stats": {
-        "downloads": 1,
+        "downloads": 2,
         "endorsements": 0
       }
     }

@@ -1,0 +1,20 @@
+{
+  "author": "potoftea",
+  "changelog": "Roll dice from the menu on a person, a yes/no card before your eddies are at stake, and the other player keeps what they win. These need a NightCityNet newer than 0.2.14.",
+  "description": "Ask somebody to roll you for 10 to 500 eddies. They decide for themselves whether they play. Two dice each, the higher total wins, and the loser pays. They say something about it, and everybody who saw it remembers.\n\nThis is a mod with a script, so install it from its page like any other mod. It needs NightCityNet 0.2.14 or newer. With a version newer than 0.2.14 you can also start a game from the menu on a person, confirm the stake on a card, and the other player keeps what they win.",
+  "external_url": "https://github.com/blackpotoftea/nightcitynet-street-dice/releases/latest",
+  "icon": "puzzle",
+  "id": "potoftea.street-dice",
+  "mods": [],
+  "nsfw": false,
+  "tagline": "Roll dice for eddies with anybody you can talk to.",
+  "tags": [
+    "dice",
+    "gambling",
+    "street life",
+    "minigame"
+  ],
+  "title": "Street Dice",
+  "type": "listing",
+  "version": "1.1.0"
+}

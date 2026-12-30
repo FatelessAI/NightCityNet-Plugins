@@ -1,8 +1,41 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-29T20:38:23.438Z",
-  "stats_as_of": "2026-12-29T20:38:23.389Z",
+  "generated_at": "2026-12-30T18:08:37.536Z",
+  "stats_as_of": "2026-12-30T18:08:37.473Z",
   "plugins": [
+    {
+      "id": "plugins/potoftea/street-dice",
+      "plugin_id": "potoftea.street-dice",
+      "type": "listing",
+      "title": "Street Dice",
+      "tagline": "Roll dice for eddies with anybody you can talk to.",
+      "author": "potoftea",
+      "tags": [
+        "dice",
+        "gambling",
+        "street life",
+        "minigame"
+      ],
+      "nsfw": false,
+      "icon": "puzzle",
+      "mods": [],
+      "first_published": "2026-12-30T18:08:05Z",
+      "last_updated": "2026-12-30T18:08:05Z",
+      "version": "1.1.0",
+      "history": [
+        {
+          "version": "1.1.0",
+          "commit": "fc23fff0242b32af5a9794e5d22b0568857f33aa",
+          "date": "2026-12-30T18:08:05Z",
+          "changelog": "Roll dice from the menu on a person, a yes/no card before your eddies are at stake, and the other player keeps what they win. These need a NightCityNet newer than 0.2.14."
+        }
+      ],
+      "external_url": "https://github.com/blackpotoftea/nightcitynet-street-dice/releases/latest",
+      "stats": {
+        "downloads": 0,
+        "endorsements": 0
+      }
+    },
     {
       "id": "plugins/potoftea/street-food",
       "plugin_id": "potoftea.street-food",
